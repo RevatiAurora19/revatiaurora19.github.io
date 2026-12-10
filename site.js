@@ -8,7 +8,7 @@ if (journal) {
   const pagination = journal.querySelector('.journal-pagination');
   const buttons = Array.from(pagination.querySelectorAll('[data-journal-step]'));
   const pageCount = pagination.querySelector('.journal-page-count');
-  const singlePage = window.matchMedia('(max-width: 720px)');
+  const singlePage = window.matchMedia('(max-width: 1024px)');
   let pageIndex = 0;
 
   const renderPages = (direction = 1) => {
