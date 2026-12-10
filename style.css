@@ -261,7 +261,6 @@ figure, h1, h2, h3, p { margin: 0; }
   overflow: auto hidden;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
-  touch-action: pan-y;
   overscroll-behavior-inline: contain;
   padding-block: 10px 22px;
 }
@@ -789,6 +788,7 @@ figure, h1, h2, h3, p { margin: 0; }
   .journal-education-note { display: block; margin-top: 1rem; font-size: .875rem; }
   .journal-tool-art { display: none; }
   .journal-pagination { inset-inline: .65rem; }
+  .journal-pagination button { min-height: 44px; }
 }
 @keyframes turn-journal-page { from { opacity: .35; transform: rotateY(-68deg); } }
 @keyframes turn-journal-page-back { from { opacity: .35; transform: rotateY(68deg); } }
@@ -796,6 +796,7 @@ figure, h1, h2, h3, p { margin: 0; }
 @media (max-width: 620px) {
   .site-header { min-height: 62px; font-size: .9rem; gap: .6rem; }
   .site-header nav { gap: .75rem; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .hero { padding-top: 65px; min-height: 82svh; }
   .hero-stage { height: clamp(335px, 57svh, 490px); }
   .hero-name { position: absolute; top: 8%; font-size: min(27vw, 9.8rem); transform: none; }
@@ -805,12 +806,15 @@ figure, h1, h2, h3, p { margin: 0; }
   .doodle-b { top: 14%; right: 23%; }
   .doodle-d { left: 12%; }
   .carousel { --per-screen: 2; }
-  .project-card { height: clamp(212px, 53vw, 294px); }
+  .project-card { height: clamp(294px, 53vw, 310px); }
   .projects-header { align-items: start; flex-direction: column; gap: .65rem; }
   .card-summary { font-size: .85rem; }
   .card-front img { height: 55%; }
   .case-intro, .project-facts, .chapter-gallery { grid-template-columns: 1fr; }
   .resume-projects { columns: 1; }
+}
+@media (max-width: 380px) {
+  .carousel { --per-screen: 1; }
 }
 @media (max-width: 350px) {
   .signature span { display: none; }

@@ -97,8 +97,8 @@ if (scroller) {
 
   const visibleCount = () => Number(getComputedStyle(carousel).getPropertyValue('--per-screen'));
   const stepWidth = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const currentIndex = () => Math.round(scroller.scrollLeft / stepWidth());
   const lastIndex = () => cards.length - visibleCount();
+  const currentIndex = () => Math.max(0, Math.min(lastIndex(), Math.round(scroller.scrollLeft / stepWidth())));
   const show = (index, smooth = true) => {
     const target = Math.max(0, Math.min(lastIndex(), index));
     scroller.scrollTo({
@@ -130,6 +130,7 @@ if (scroller) {
   scroller.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary) return;
     skipClick = false;
+    if (event.pointerType === 'touch') return;
     gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, index: currentIndex(), moved: false };
   });
 
