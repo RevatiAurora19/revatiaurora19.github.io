@@ -191,30 +191,12 @@ figure, h1, h2, h3, p { margin: 0; }
 }
 .character-links a:is(:hover, :focus-visible) { background: #e9ddf5; translate: 0 -2px; box-shadow: 3px 6px 0 #9b79bc3b; }
 .character-links a:active { translate: 0 1px; }
-.doodle { position: absolute; color: var(--purple); pointer-events: none; z-index: 2; line-height: 1; }
-.doodle-a { top: 26%; left: 5%; font-size: clamp(1.25rem, 3vw, 2.5rem); animation: glimmer 5s infinite ease-in-out; }
-.doodle-b {
-  top: 11%;
-  right: 13%;
-  font-size: clamp(1rem, 2.25vw, 2rem);
-  transition: transform .55s var(--ease-soft), color .4s ease;
-}
-.hero-stage:has(.character:is(:focus-visible, [aria-expanded="true"])) .doodle-b {
-  color: #8355aa;
-  transform: translate(3px, -4px) rotate(32deg) scale(1.16);
-}
-@media (hover: hover) {
-  .hero-stage:has(.character:hover) .doodle-b { color: #8355aa; transform: translate(3px, -4px) rotate(32deg) scale(1.16); }
-}
-.doodle-c { right: 12%; top: 58%; font-size: 2.8rem; }
-.doodle-d { left: 24%; bottom: 10%; font-size: 1rem; }
 .explore { font-weight: 700; text-decoration: none; padding: .45rem .65rem; margin-inline-start: -.65rem; border-radius: 99px; transition: color .25s ease, background-color .25s ease; }
 .explore:is(:hover, :focus-visible) { color: var(--purple); background: #e9def5; }
 .explore span { display: inline-block; padding-left: .25rem; transition: translate .35s var(--ease-soft); }
 .explore:is(:hover, :focus-visible) span { translate: 0 3px; }
 @keyframes reveal-type { from { opacity: 0; transform: translateY(4%) scale(.985); } }
 @keyframes settle { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-@keyframes glimmer { 0%, 100% { opacity: .62; rotate: -10deg; scale: .9; } 50% { opacity: 1; rotate: 12deg; scale: 1.08; } }
 
 .projects {
   position: relative;
@@ -832,8 +814,6 @@ figure, h1, h2, h3, p { margin: 0; }
   .hero-intro { justify-items: center; text-align: center; }
   .hero-name { display: flex; flex-wrap: wrap; justify-content: center; gap: .18em; font-size: min(15vw, 6.1rem); }
   .character { width: min(66vw, 38svh, 245px); }
-  .doodle-a { left: 16%; }
-  .doodle-b { right: 18%; }
   .explore { margin-inline-start: 0; }
 }
 @media (max-width: 620px) {
@@ -860,7 +840,7 @@ figure, h1, h2, h3, p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .avatar, .hero-stage .doodle-b { transform: none !important; }
+  .avatar { transform: none !important; }
   .card-turn, .explore span, .character-links a, .next-project > span { translate: none !important; }
   .carousel-buttons button, .button-link { scale: 1 !important; }
 }
