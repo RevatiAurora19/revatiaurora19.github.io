@@ -179,5 +179,3 @@ if (scroller) {
   }
   update();
 }
-
-document.querySelector('.print-button')?.addEventListener('click', () => window.print());
