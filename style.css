@@ -779,9 +779,11 @@ figure, h1, h2, h3, p { margin: 0; }
   .resume-header + section { border-top: 0; padding-top: 0; }
   .resume h2 { margin-bottom: .65rem; }
   .resume .resume-projects { list-style: none; padding: 0; }
-  .resume-projects li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1rem; padding: .4rem 0; }
+  .resume-projects li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .18rem 1rem; padding: .65rem 0; }
   .resume-projects li + li { border-top: 1px solid var(--line); margin: 0; }
-  .resume-projects span { color: var(--muted); font-size: .875rem; }
+  .resume-projects a { font-weight: 700; }
+  .resume-project-field, .resume-projects p { color: var(--muted); font-size: .9rem; }
+  .resume-projects p { flex-basis: 100%; }
 }
 
 @media (max-width: 850px) {
@@ -879,5 +881,8 @@ figure, h1, h2, h3, p { margin: 0; }
   .resume-dates { font-size: 10.5pt; }
   .resume ul { margin-top: 4pt; }
   .resume li + li { margin-top: 2pt; }
-  .resume-projects span::before { content: "- "; }
+  .resume-project-field { display: none; }
+  .resume-projects a { font-weight: 700; }
+  .resume-projects p { display: inline; }
+  .resume-projects p::before { content: "- "; }
 }
